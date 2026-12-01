@@ -433,7 +433,10 @@ def metaphone(s):
             if i == 0 or s[i - 1] == " ":
                 result.append(c)
         elif c == "b":
-            if (not (i != 0 and s[i - 1] == "m")) or next:
+            # 'b' is silent only when it follows 'm' at the end of the word
+            # (e.g. "dumb" -> "TM"). ``next`` is the "*****" sentinel at the
+            # end of the word, so compare against it rather than its truthiness.
+            if (not (i != 0 and s[i - 1] == "m")) or next != "*****":
                 result.append("b")
         elif c == "c":
             if next == "i" and nextnext == "a" or next == "h":
