@@ -29,6 +29,11 @@ fn hamming_distance(a: &str, b: &str) -> PyResult<usize> {
 #[pyfunction]
 #[pyo3(signature=(a, b, ngram_size=None))]
 fn jaccard_similarity(a: &str, b: &str, ngram_size: Option<usize>) -> PyResult<f64> {
+    if ngram_size == Some(0) {
+        return Err(PyErr::new::<PyValueError, _>(
+            "ngram_size must be a positive integer",
+        ));
+    }
     Ok(_jaccard(a, b, ngram_size))
 }
 
