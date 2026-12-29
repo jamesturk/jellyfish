@@ -26,6 +26,11 @@ pub fn jaccard_similarity(s1: &str, s2: &str, ngram_size: Option<usize>) -> f64 
 
 fn get_ngrams(s: &str, n: Option<usize>) -> Vec<Cow<'_, str>> {
     if let Some(size) = n {
+        if size == 0 {
+            // chunks(0) panics; the Python wrapper rejects this with
+            // ValueError, so this is only a guard for direct callers.
+            return Vec::new();
+        }
         // Non-overlapping character-level n-grams
         s.chars()
             .collect::<Vec<char>>()
