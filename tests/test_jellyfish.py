@@ -163,3 +163,12 @@ def test_mr_codex_bad_string(jf):
     with pytest.raises(ValueError) as exc:
         res = jf.match_rating_codex("i’m")
         print(res)
+
+
+def test_jaccard_similarity_zero_ngram_size():
+    # jaccard_similarity only exists in the Rust implementation.
+    from jellyfish import _rustyfish as jf
+
+    assert jf.jaccard_similarity("night", "nacht", 2) == pytest.approx(0.2)
+    with pytest.raises(ValueError):
+        jf.jaccard_similarity("night", "nacht", 0)
